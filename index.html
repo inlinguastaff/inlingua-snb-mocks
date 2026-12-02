@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SNB RN Mock Exams</title>
+<meta name="description" content="Free timed mock exam for the Singapore Nursing Board Registered Nurse Licensure Examination, with explanations for every answer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="./">SNB RN Mock Exams</a>
+  <nav id="acct"><button class="link" data-go="signin">Sign in</button><button class="btn sm" data-go="signup">Sign up</button></nav>
+</div></header>
+
+<main id="home" class="wrap">
+  <h1>Practise for the SNB Registered Nurse exam</h1>
+  <p class="lede">Timed mock exams for the Singapore Nursing Board RN Licensure Examination, written to the SNB RN test plan (April 2026). Every answer comes with an explanation. Mock 1 is free: no account needed.</p>
+  <div class="facts"><div><b>50</b>questions</div><div><b>60</b>minutes</div><div><b>A–D</b>one best answer</div><div><b>70%</b>practice target</div></div>
+  <p id="status" class="banner" hidden></p>
+  <label class="mode"><input type="checkbox" id="study"> Study mode: show the answer and explanation after each question (no timer)</label>
+  <div class="grid" id="tiles"><p>Loading…</p></div>
+  <section class="how">
+    <h2>How access works</h2>
+    <ol><li>Take Mock 1 now, free.</li><li>Sign up with your name and email.</li><li>We review sign-ups and unlock the other mocks for your account. Your scores are then saved to your account.</li></ol>
+  </section>
+  <p class="note">These are original practice questions, not real SNB items. SNB does not publish the number of questions or the pass mark, so the 50-question length and 70% target are this course's choices. Always follow current local hospital policy in practice. <a href="privacy.html">Privacy notice</a></p>
+</main>
+
+<main id="authv" class="wrap narrow" hidden>
+  <h1 id="atitle">Sign up</h1>
+  <form id="aform" novalidate>
+    <div id="fname"><label for="name">Full name</label><input id="name" autocomplete="name" maxlength="120"></div>
+    <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="new-password" minlength="8" required>
+    <div id="fcountry"><label for="country">Country where you trained (optional)</label><input id="country" autocomplete="country-name" maxlength="60"></div>
+    <label class="mode" id="fconsent"><input type="checkbox" id="consent"> I agree to the <a href="privacy.html" target="_blank">privacy notice</a>.</label>
+    <p id="aerr" class="err" role="alert"></p>
+    <div class="nav"><button class="btn" id="asub" type="submit">Create account</button><button class="link" type="button" id="aswap">I already have an account</button></div>
+    <p class="note" id="forgot" hidden>Forgot your password? Email <span class="contact"></span> and we'll reset it.</p>
+  </form>
+</main>
+
+<div id="examv" hidden>
+  <div class="bar"><div class="in"><span class="t" id="etitle"></span><span id="ecount"></span><span class="clock num" id="clock"></span><button class="btn warn" id="endb">Submit exam</button></div><div class="prog"><i id="pbar"></i></div></div>
+  <div class="wrap exam">
+    <section>
+      <div class="qno"><span id="qnum"></span><button class="chip" id="flagb" aria-pressed="false">Flag for review</button></div>
+      <p class="stem" id="stem"></p>
+      <div id="opts" role="radiogroup"></div>
+      <div id="why"></div>
+      <div class="nav"><button class="btn ghost" id="prevb">Previous</button><button class="btn" id="nextb">Next</button></div>
+    </section>
+    <aside class="side"><b>Questions</b><div class="cells" id="cells"></div><div class="key"><span>Blue: answered</span><span>Red dot: flagged</span></div></aside>
+  </div>
+</div>
+
+<main id="resv" class="wrap" hidden>
+  <div class="res">
+    <div><p class="qno" id="rtitle"></p><div class="big num" id="rscore"></div><p class="verdict" id="rverd"></p><p class="banner" id="rcta" hidden></p><div class="nav"><button class="btn" id="homeb">All mocks</button><button class="btn ghost" id="againb">Retake this mock</button></div></div>
+    <div><h2>Score by test-plan domain</h2><div id="doms"></div><p class="miss" id="miss"></p></div>
+  </div>
+  <h2>Review answers</h2>
+  <div class="nav" id="filt"><button class="chip on" data-f="wrong">Wrong</button><button class="chip" data-f="flag">Flagged</button><button class="chip" data-f="all">All</button></div>
+  <div id="rlist"></div>
+</main>
+
+<div class="modal" id="modal"><div class="box"><h2>Submit exam?</h2><p id="mb"></p><div class="nav end"><button class="btn ghost" id="mno">Keep working</button><button class="btn warn" id="myes">Submit</button></div></div></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="common.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy notice</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./">SNB RN Mock Exams</a></div></header>
+<main class="wrap narrow" style="max-width:760px">
+  <h1>Privacy notice</h1>
+  <p class="lede">How this website handles your personal data, in line with Singapore's Personal Data Protection Act 2012 (PDPA).</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li>When you sign up: your name, email address, password (stored only in encrypted form) and, if you choose to give it, the country where you trained.</li>
+    <li>When you are signed in and finish a mock: your score, your answers, the time taken and the date.</li>
+    <li>If you take Mock 1 without an account, your scores stay in your own browser and are not sent to us.</li>
+  </ul>
+
+  <h2>Why we collect it</h2>
+  <ul>
+    <li>To create your account and let you sign in.</li>
+    <li>To decide which mock exams to unlock for you.</li>
+    <li>To show you your past scores, and to see how well the mocks work so that we can improve them.</li>
+  </ul>
+  <p>We do not sell your data, and we do not use it for advertising.</p>
+
+  <h2>Where it is stored</h2>
+  <p>Accounts and scores are stored with Supabase, a database service, on servers in Singapore. The website itself is hosted on GitHub Pages.</p>
+
+  <h2>How long we keep it</h2>
+  <p>We keep your account until you ask us to delete it, or until it has not been used for two years.</p>
+
+  <h2>Your choices</h2>
+  <p>You can ask to see, correct or delete your data, or withdraw your consent, at any time by emailing <span class="contact"></span>. If you withdraw consent, we will delete your account and scores.</p>
+
+  <p class="note">Last updated 2 December 2026.</p>
+</main>
+<script src="config.js"></script>
+<script>for (const el of document.querySelectorAll('.contact')) el.textContent = (window.SNB_CONFIG || {}).contactEmail || '';</script>
+</body>
+</html>

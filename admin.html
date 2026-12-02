@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SNB Mock Exams Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="in"><a class="brand" href="./">SNB RN Mock Exams</a><span id="who" class="who"></span></div></header>
+<main class="wrap">
+  <h1>Admin</h1>
+  <p id="gate" class="banner">Checking your account…</p>
+  <div id="panel" hidden>
+    <div class="facts" id="stats"></div>
+    <h2>People</h2>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search name, email or country" aria-label="Search people">
+      <button class="chip on" data-v="wait">Waiting for access</button><button class="chip" data-v="all">Everyone</button>
+      <button class="btn ghost sm" id="csv">Download CSV</button>
+    </div>
+    <div class="scroll"><table class="tbl" id="people"><thead><tr><th>Person</th><th>Signed up</th><th>Access</th><th>Best scores</th><th>Note</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">Ticking a box saves immediately. "All mocks" also unlocks mocks you add later. To remove someone completely, delete them in Supabase under Authentication → Users.</p>
+
+    <h2 style="margin-top:36px">Mocks</h2>
+    <div class="scroll"><table class="tbl" id="mocks"><thead><tr><th>Mock</th><th>Questions</th><th>Attempts</th><th>Average</th></tr></thead><tbody></tbody></table></div>
+    <details style="margin-top:16px"><summary>Add or replace a locked mock</summary>
+      <form id="up" class="narrow">
+        <label for="mid">Mock number</label><input id="mid" type="number" min="2" max="99" required>
+        <label for="mtitle">Title</label><input id="mtitle" maxlength="80" placeholder="Mock 6">
+        <label for="mfile">Questions file (.json)</label><input id="mfile" type="file" accept=".json,application/json" required>
+        <p id="uperr" class="err" role="alert"></p>
+        <button class="btn" type="submit">Upload</button>
+      </form>
+    </details>
+  </div>
+</main>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
